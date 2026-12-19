@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Caveat, Reenie_Beanie} from "next/font/google";
 import "./globals.css";
 import './token.css';
+import Navbar from "@/components/layout/Navbar";
+import { Suspense } from "react";
  
 
 const geistSans = Geist({
@@ -30,7 +32,13 @@ export default function RootLayout({ children, }: {children: React.ReactNode;}) 
       lang="en"
       className={`${geistSans.variable} ${caveat.variable} ${reenieBeanie.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Suspense fallback={null}>
+          <Navbar />
+          {children}
+        </Suspense>
+        
+      </body>
     </html>
   );
 }

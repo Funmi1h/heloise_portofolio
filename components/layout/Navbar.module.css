@@ -1,0 +1,40 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 36px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+
+.logo {
+  pointer-events: auto;
+  font-family: var(--font-reenie);
+  font-size: 2.2rem;
+  color: var(--text-main);
+  text-decoration: none;
+  user-select: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.logo:hover {
+  transform: rotate(-5deg) scale(1.25);
+  color: var(--ribbon-red);
+}
+
+.navLinks {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.active{
+  background-color: var(--ribbon-red);
+}
