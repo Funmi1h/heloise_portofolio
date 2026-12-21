@@ -1,0 +1,18 @@
+.deskLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deskItem {
+  position: absolute;
+}
+
+.deskImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}

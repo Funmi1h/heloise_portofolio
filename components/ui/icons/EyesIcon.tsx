@@ -56,7 +56,7 @@ export default function EyesIcon({ isHovered, className }: IconProps) {
         {/* Œil gauche */}
         <ellipse cx="7" cy="12" rx="4.2" ry="7.5" />
         <motion.circle
-          cx="8.5"
+          cx="7"
           cy="12"
           r="1.4"
           fill="currentColor"
@@ -66,7 +66,7 @@ export default function EyesIcon({ isHovered, className }: IconProps) {
         {/* Œil droit */}
         <ellipse cx="18" cy="12" rx="4.2" ry="7.5" />
         <motion.circle
-          cx="15.5"
+          cx="18"
           cy="12"
           r="1.4"
           fill="currentColor"

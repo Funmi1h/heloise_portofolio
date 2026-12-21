@@ -16,7 +16,6 @@ export default function Navbar(){
     const navLinks = [
         {name: "Work", href: "/work", icone: WorkIcon},
         {name: 'Process', href: '/process', icone: ProcessIcon},
-        {name: 'Outils', href: '/outils', icone: ToolsIcon}, 
         {name: 'About', href: '/about', icone: EyesIcon},
         {name: 'Contact', href: '/contact', icone: HeartIcon}
     ]
