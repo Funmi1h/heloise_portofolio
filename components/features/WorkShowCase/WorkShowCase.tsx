@@ -6,6 +6,7 @@ import { projects } from "@/lib/projectsData";
 import styles from "./WorkShowCase.module.css";
 
 export default function WorkShowcase() {
+    //pour suivre quel projet est affiché 
   const [currentIndex, setCurrentIndex] = useState(0);
   const project = projects[currentIndex];
 

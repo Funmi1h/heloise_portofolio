@@ -1,0 +1,124 @@
+.container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 6px 12px 8px;
+  border-bottom: 1px solid rgba(33, 27, 27, 0.1);
+}
+
+.cvButton {
+  background-color: var(--btn-bg);
+  color: var(--ribbon-red);
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cvButton:hover {
+  background-color: var(--ribbon-red);
+  border-color: var(--ribbon-red);
+  color: var(--bg-primary);
+}
+
+.scrollBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px 20px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--text-main);
+  scrollbar-width: thin;
+}
+
+.date {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.line {
+  margin: 0 0 11px;
+}
+
+.mutedNote {
+  font-weight: 400;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.section {
+  margin: 0 0 14px;
+}
+
+.sectionTitle {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.groupTitle {
+  margin: 8px 0 3px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ribbon-red);
+}
+
+.list {
+  margin: 0 0 4px;
+  padding-left: 16px;
+}
+
+.list li {
+  margin-bottom: 2px;
+}
+
+.toolsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.toolRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.81rem;
+  line-height: 1.4;
+}
+
+.toolCategory {
+  min-width: 68px;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.inlineLink {
+  color: var(--ribbon-red);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.noteImage {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 8px 0 14px;
+  display: block;
+}
