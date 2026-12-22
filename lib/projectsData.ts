@@ -35,7 +35,7 @@ export const projects: Project[] = [
     liveUrl: "https://github.com/Funmi1h/EventPilot",
     role: "Architecture, Backend & Intégration",
     stack: "Flutter, Dart, GetX, Supabase",
-    image: "/images/eventpilot.png",
+    image: "/images/eventPilot.png",
   },
 
     {
