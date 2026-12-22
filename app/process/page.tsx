@@ -1,9 +1,6 @@
-import { h1 } from "motion/react-client";
-
+import ProcessTimeline from "@/components/features/ProcessTimeline/ProcessTimeline";
 export default function ProcessPage() {
   return (
-    <h1>
-        Process
-    </h1>
+    <ProcessTimeline />
   );
 }

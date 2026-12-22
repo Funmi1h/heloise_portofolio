@@ -2,6 +2,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./ContactMessage.module.css"
+import { p } from "motion/react-client";
 
 export default function ContactMessage(){
 
@@ -12,10 +13,42 @@ export default function ContactMessage(){
     const [message, setMessage] = useState("");
     const [sent, setSent]= useState(false);
 
+    const [isSending, setIsSending] = useState(false);
+    const [error, setError] = useState("");
+
     const canSend = from.trim().length > 0 &&  message.trim().length > 0;
-    const handleSubmit = (e: FormEvent)=>{
+    const handleSubmit = async (e: FormEvent)=>{
         e.preventDefault();
         if(!canSend) return;
+
+        setIsSending(true);
+        setError("");
+
+        try{
+
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers:{"Content-Type": "application/json"},
+                body: JSON.stringify({from, message})
+            });
+
+            const data = await response.json();
+
+            if(!response.ok){
+                setError(data.error || "Erreur lors de l'envoi.");
+                return
+            }
+            setSent(true);
+            setForm("");
+            setMessage("");
+
+        }catch{
+            setError("Impossible de contacter le serveur.");
+
+
+        }finally{
+            setIsSending(false);
+        }
 
         const subject = encodeURIComponent("Message depuis ton portfolio");
         const body = encodeURIComponent(`De: ${from}\n\n${message}`);
@@ -30,6 +63,7 @@ export default function ContactMessage(){
         if(from || message){
             setForm("");
             setMessage("");
+            setError("");
             setSent(false);
         }else{
             router.push("/")
@@ -54,22 +88,16 @@ export default function ContactMessage(){
                     disabled={!canSend}
                     className={styles.sendBtn}
                 >
+                    {isSending? "..." : "Send"}
                     Send
                 </button>
                 </div>
 
                 <div className={styles.scrollBody}>
                     {sent ?(
-                        <div className={styles.sentState}>
-                            <p>Ton message est prêt dans ton application mail !</p>
-                            <button
-                            type="button"
-                            onClick={() => setSent(false)}
-                            className={styles.resetBtn}
-                            >
-                            Écrire un autre message
-                            </button>
-                        </div>
+                        <p>
+                            Message envoyé ! je te répondrai tres vite. 
+                        </p>
                     ):(
                         <>
                             <div className={styles.row}>
@@ -108,7 +136,9 @@ export default function ContactMessage(){
                             aria-label="Message"
                             required
                             />
-                                        
+                            {error && <p className={styles.errorText}>
+                                {error}
+                                </p>}     
                         </>
 
                     )}

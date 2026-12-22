@@ -121,3 +121,11 @@
   font-weight: 600;
   color: var(--text-main);
 }
+
+
+.errorText {
+  margin: 8px 12px 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ribbon-red);
+}

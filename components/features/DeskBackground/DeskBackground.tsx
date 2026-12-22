@@ -1,10 +1,16 @@
 import { collageImages } from "@/lib/collageData";
 import styles from "./DeskBackground.module.css";
+type DeskBackgroundProps = {
+  excludeIds?: number[];
+};
+export default function DeskBackground({excludeIds = []}: DeskBackgroundProps) {
 
-export default function DeskBackground() {
+    const visibleImages = collageImages.filter(
+        (image)=> !excludeIds.includes(image.id)
+    );
   return (
     <div className={styles.deskLayer} aria-hidden="true">
-      {collageImages.map((image) => (
+      {visibleImages.map((image) => (
         <div
           key={image.id}
           className={styles.deskItem}
