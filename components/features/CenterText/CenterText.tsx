@@ -67,7 +67,7 @@ export default function CenterText({name, scrollYProgress}: CenterTextProps){
                 className= {styles.animatedWord}
                 style={{ opacity: opacityCreate, y: yCreate }}
             >
-                create
+                connect
             </motion.span>
             {/* Mot 3 : build */}
             <motion.span className= {styles.animatedWord}
@@ -76,7 +76,7 @@ export default function CenterText({name, scrollYProgress}: CenterTextProps){
                 build
             </motion.span>
             </span>
-            <span>cool websites :)</span>
+            <span>cool websites and app :)</span>
         </p>
         </div>
     );

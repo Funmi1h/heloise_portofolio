@@ -2,7 +2,6 @@ export type Project = {
   id: number;
   title: string;
   description: string;
-  liveLabel: string;
   liveUrl: string;
   role: string;
   stack: string;
@@ -12,32 +11,40 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Projet Un",
-    description: "Site portfolio créatif et minimaliste.",
-    liveLabel: "projet1.fr",
-    liveUrl: "https://example.com",
-    role: "Design & Dev",
-    stack: "Next.js, Motion, CSS",
-    image: "/images/carnet.png",
+    title: "TaskFlow",
+    description: "Team task & Kanban dashboard app",
+    liveUrl: "https://github.com/Funmi1h/gestion-tache",
+    role: "Backend et UI",
+    stack: "Laravel",
+    image: "/images/taskflow.png",
   },
   {
     id: 2,
-    title: "Projet Deux",
-    description: "Application web interactive sur mesure.",
-    liveLabel: "projet2.fr",
-    liveUrl: "https://example.com",
-    role: "Front-end",
-    stack: "React, TypeScript",
-    image: "/images/camera.png",
+    title: "Sève",
+    description: "Daily planner adapted to your energy.",
+    liveUrl: "https://seve-seven-lime.vercel.app/",
+    role: "Conception & Full-stack",
+    stack: "Next.js, React, TypeScript, Supabase, Web Push",
+    image: "/images/seve.png",
   },
-  {
+    {
     id: 3,
-    title: "Projet Trois",
-    description: "Identité visuelle et expérience éditoriale.",
-    liveLabel: "projet3.fr",
-    liveUrl: "https://example.com",
-    role: "UI/UX & Code",
-    stack: "Next.js, SVG",
-    image: "/images/carnet.png",
+    title: "EventPilot",
+    description:
+      "Application de gestion d'événements : tâches, budget, dépenses et inscriptions publiques avec pass QR code.",
+    liveUrl: "https://github.com/Funmi1h/EventPilot",
+    role: "Architecture, Backend & Intégration",
+    stack: "Flutter, Dart, GetX, Supabase",
+    image: "/images/eventpilot.png",
+  },
+
+    {
+    id: 4,
+    title: "Portfolio",
+    description: "Interactive desk-inspired web portfolio.",
+    liveUrl: "https://github.com/Funmi1h/portofolio", 
+    role: "Design & Full-stack",
+    stack: "Next.js, React, TypeScript, Motion, CSS Modules",
+    image: "/images/portfolio.png",
   },
 ];

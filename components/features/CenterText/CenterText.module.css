@@ -21,6 +21,8 @@
   color: var(--text-main);
   white-space: nowrap;
   letter-spacing: -0.01em;
+
+  text-shadow: 0 0 12px var(--bg-primary), 0 0 24px var(--bg-primary);
 }
 
 /* La boîte réservée au mot manuscrit (largeur naturelle) */

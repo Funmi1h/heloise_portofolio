@@ -42,7 +42,6 @@ export default function WorkShowcase() {
             <textPath href="#workTextPath" startOffset="0%">
               <tspan className={styles.projectTitle}>{project.title}</tspan>
               <tspan>{" ★ "}{project.description}</tspan>
-              <tspan>{" ★ Live: "}{project.liveLabel}</tspan>
               <tspan>{" ★ Role: "}{project.role}</tspan>
               <tspan>{" ★ Stack: "}{project.stack}</tspan>
               <tspan>{" ★ Click to open project"}</tspan>
