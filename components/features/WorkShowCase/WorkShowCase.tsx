@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { projects } from "@/lib/projectsData";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./WorkShowCase.module.css";
 
 export default function WorkShowcase() {
     //pour suivre quel projet est affiché 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { locale, t } = useLanguage();
   const project = projects[currentIndex];
 
   return (
@@ -41,10 +43,10 @@ export default function WorkShowcase() {
           <text className={styles.curvedText}>
             <textPath href="#workTextPath" startOffset="0%">
               <tspan className={styles.projectTitle}>{project.title}</tspan>
-              <tspan>{" ★ "}{project.description}</tspan>
-              <tspan>{" ★ Role: "}{project.role}</tspan>
-              <tspan>{" ★ Stack: "}{project.stack}</tspan>
-              <tspan>{" ★ Click to open project"}</tspan>
+              <tspan>{" ★ "}{project.description[locale]}</tspan>
+              <tspan>{` ★ ${t.work.roleLabel} `}{project.role[locale]}</tspan>
+              <tspan>{` ★ ${t.work.stackLabel} `}{project.stack}</tspan>
+              <tspan>{` ★ ${t.work.openProject}`}</tspan>
             </textPath>
           </text>
         </svg>
@@ -55,7 +57,7 @@ export default function WorkShowcase() {
           target="_blank"
           rel="noreferrer"
           className={styles.imageLink}
-          aria-label={`Ouvrir ${project.title}`}
+          aria-label={`${t.work.openAria} ${project.title}`}
         >
           <AnimatePresence mode="wait">
             <motion.img
@@ -72,7 +74,7 @@ export default function WorkShowcase() {
         </a>
 
         {/* Petits ronds de pagination dessinés à la main en bas à gauche */}
-        <div className={styles.pagination} aria-label="Navigation des projets">
+        <div className={styles.pagination} aria-label={t.work.navAria}>
           {projects.map((item, index) => {
             const isActive = index === currentIndex;
             return (
@@ -83,7 +85,7 @@ export default function WorkShowcase() {
                 className={`${styles.dotButton} ${
                   isActive ? styles.dotButtonActive : ""
                 }`}
-                aria-label={`Voir ${item.title}`}
+                aria-label={`${t.work.openAria} ${item.title}`}
                 aria-pressed={isActive}
               >
                 <svg viewBox="0 0 24 24" className={styles.dotIcon} fill="none">

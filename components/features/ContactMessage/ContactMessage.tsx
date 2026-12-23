@@ -1,12 +1,13 @@
 "use client"
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/context/LanguageContext";
 import styles from "./ContactMessage.module.css"
-import { p } from "motion/react-client";
 
 export default function ContactMessage(){
 
     const router = useRouter();
+    const { t } = useLanguage();
 
     const [from, setForm] = useState("");
     const [to] = useState("ak.heloise2007@gmail.com");
@@ -19,7 +20,7 @@ export default function ContactMessage(){
     const canSend = from.trim().length > 0 &&  message.trim().length > 0;
     const handleSubmit = async (e: FormEvent)=>{
         e.preventDefault();
-        if(!canSend) return;
+        if(!canSend || isSending) return;
 
         setIsSending(true);
         setError("");
@@ -35,7 +36,7 @@ export default function ContactMessage(){
             const data = await response.json();
 
             if(!response.ok){
-                setError(data.error || "Erreur lors de l'envoi.");
+                setError(data.error || t.contact.sendError);
                 return
             }
             setSent(true);
@@ -43,20 +44,12 @@ export default function ContactMessage(){
             setMessage("");
 
         }catch{
-            setError("Impossible de contacter le serveur.");
+            setError(t.contact.serverError);
 
 
         }finally{
             setIsSending(false);
         }
-
-        const subject = encodeURIComponent("Message depuis ton portfolio");
-        const body = encodeURIComponent(`De: ${from}\n\n${message}`);
-
-        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-        setSent(true);
-    
-
     };
 
     const handleCancel = ()=>{
@@ -78,38 +71,44 @@ export default function ContactMessage(){
                     onClick={handleCancel}
                     className={styles.cancelBtn}
                     >
-                    Cancel
+                    {t.contact.cancel}
                     </button>
 
-                <h1 className={styles.title}>New Message</h1>
+                <h1 className={styles.title}>{t.contact.title}</h1>
 
                 <button
                     type="submit"
-                    disabled={!canSend}
+                    disabled={!canSend || isSending}
                     className={styles.sendBtn}
                 >
-                    {isSending? "..." : "Send"}
-                    Send
+                    {isSending ? "..." : t.contact.send}
                 </button>
                 </div>
 
                 <div className={styles.scrollBody}>
                     {sent ?(
-                        <p>
-                            Message envoyé ! je te répondrai tres vite. 
-                        </p>
+                        <div className={styles.sentState}>
+                            <p>{t.contact.sentText}</p>
+                            <button
+                                type="button"
+                                onClick={() => setSent(false)}
+                                className={styles.resetBtn}
+                            >
+                                {t.contact.sendAnother}
+                            </button>
+                        </div>
                     ):(
                         <>
                             <div className={styles.row}>
                             <label htmlFor="contact-from" className={styles.label}>
-                                From:
+                                {t.contact.fromLabel}
                             </label>
                             <input
                                 id="contact-from"
                                 type="email"
                                 value={from}
                                 onChange={(e) => setForm(e.target.value)}
-                                placeholder="you@somewhere.com"
+                                placeholder={t.contact.fromPlaceholder}
                                 className={styles.input}
                                 required
                             />
@@ -117,7 +116,7 @@ export default function ContactMessage(){
 
                             <div className={styles.row}>
                             <label htmlFor="contact-to" className={styles.label}>
-                                To:
+                                {t.contact.toLabel}
                             </label>
                             <input
                                 id="contact-to"
@@ -131,7 +130,7 @@ export default function ContactMessage(){
                             <textarea
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
-                            placeholder="Let's work together! What are we making? :)"
+                            placeholder={t.contact.messagePlaceholder}
                             className={styles.messageArea}
                             aria-label="Message"
                             required

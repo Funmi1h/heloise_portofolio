@@ -9,16 +9,18 @@ import EyesIcon from "@/components/ui/icons/EyesIcon";
 import HeartIcon from "@/components/ui/icons/HeartIcon";
 import { usePathname } from "next/navigation";
 import BackIcon from "../ui/icons/Back";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar(){
+    const { locale, toggleLanguage, t } = useLanguage();
     const pathname = usePathname();
     const isHome = pathname === '/';
     const navLinks = [
-        {name: "Work", href: "/work", icone: WorkIcon},
-        {name: 'Process', href: '/process', icone: ProcessIcon},
-        {name: 'About', href: '/about', icone: EyesIcon},
-        {name: 'Contact', href: '/contact', icone: HeartIcon}
-    ]
+        { name: t.nav.work, href: "/work", icone: WorkIcon },
+        { name: t.nav.process, href: "/process", icone: ProcessIcon },
+        { name: t.nav.about, href: "/about", icone: EyesIcon },
+        { name: t.nav.contact, href: "/contact", icone: HeartIcon },
+    ];
     return(
         <header className={styles.header}>
             <Link href="/" className={styles.logo}>
@@ -26,7 +28,7 @@ export default function Navbar(){
             </Link>
             <nav className={styles.navLinks}>
 
-                {!isHome && <NavButton href='/' label="Back" icone={BackIcon} />}
+                {!isHome && <NavButton href='/' label={t.nav.back} icone={BackIcon} />}
                 {navLinks.map((link) => (
                     <NavButton
                     key={link.name}
@@ -36,6 +38,16 @@ export default function Navbar(){
                     />
                 ))}
 
+
+
+                <button
+                    type="button"
+                    onClick={toggleLanguage}
+                    className={styles.langButton}
+                    aria-label="Changer de langue"
+                    >
+                    {locale === "en" ? "FR" : "EN"}
+                </button>
             </nav>
         </header>
     )

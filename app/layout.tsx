@@ -4,7 +4,7 @@ import "./globals.css";
 import './token.css';
 import Navbar from "@/components/layout/Navbar";
 import { Suspense } from "react";
- 
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,10 +33,13 @@ export default function RootLayout({ children, }: {children: React.ReactNode;}) 
       className={`${geistSans.variable} ${caveat.variable} ${reenieBeanie.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Suspense fallback={null}>
-          <Navbar />
-          {children}
-        </Suspense>
+        <LanguageProvider>
+          <Suspense fallback={null}>
+            <Navbar />
+            {children}
+          </Suspense>
+        </LanguageProvider>
+        
         
       </body>
     </html>

@@ -1,12 +1,14 @@
 "use client"
 import {motion, MotionValue, useTransform } from "motion/react";
 import styles from "./CenterText.module.css";
-
+import { useLanguage } from "@/context/LanguageContext";
 type CenterTextProps = {
     name: string,
     scrollYProgress: MotionValue<number>
 }
 export default function CenterText({name, scrollYProgress}: CenterTextProps){
+
+    const { locale, t } = useLanguage();
     //opacité pour le mot design 
 
     const opacityDesign = useTransform(
@@ -52,7 +54,7 @@ export default function CenterText({name, scrollYProgress}: CenterTextProps){
     return (
         <div className= {styles.container}>
         <p className={styles.phrase}>
-            <span>Hey my name is {name} and I</span>
+            <span>{t.home.intro} {name} {locale === "en" ? "and I" : "et je"}</span>
             {/* Zone où les 3 mots se succèdent au même endroit */}
             <span className={styles.wordSlot}>
             {/* Mot 1 : design */}
@@ -60,23 +62,23 @@ export default function CenterText({name, scrollYProgress}: CenterTextProps){
                 className={styles.animatedWord}    
                 style={{ opacity: opacityDesign, y: yDesign }}
             >
-                design
+                {t.home.words[0]}
             </motion.span>
             {/* Mot 2 : create */}
             <motion.span 
                 className= {styles.animatedWord}
                 style={{ opacity: opacityCreate, y: yCreate }}
             >
-                connect
+                {t.home.words[1]}
             </motion.span>
             {/* Mot 3 : build */}
             <motion.span className= {styles.animatedWord}
              style={{ opacity: opacityBuild, y: yBuild }}
             >
-                build
+                {t.home.words[2]}
             </motion.span>
             </span>
-            <span>cool websites and app :)</span>
+            <span>{t.home.outro}</span>
         </p>
         </div>
     );
